@@ -1,0 +1,9 @@
+﻿@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<div class="dashboard-flex d-flex" style="min-height:calc(100vh - 66px);">
+    @Html.Partial("_Sidebar")
+    <main id="mainContent" class="main-content flex-grow-1 px-4 py-4">
+        @RenderBody()
+    </main>
+</div>

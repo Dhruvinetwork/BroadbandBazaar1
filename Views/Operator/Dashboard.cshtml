@@ -1,0 +1,85 @@
+@model BroadbandBazaar.Models.OperatorDashboardViewModel
+
+@{
+    ViewBag.Title = "Operator Dashboard";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<h2 class="mb-4">Operator Dashboard</h2>
+
+<!-- Summary Cards -->
+<div class="row mb-4">
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="card-title">Assigned Leads</h5>
+                <p class="display-6 fw-bold text-primary">@Model.OperatorAssignedLeads</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="card-title">Completed Connections</h5>
+                <p class="display-6 fw-bold text-success">@Model.OperatorCompletedLeads</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row mb-4">
+    <!-- Existing cards... -->
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="card-title">Total Leads</h5>
+                <p class="display-6 fw-bold">@Model.OperatorTotalLeads</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="card-title">Claimed Leads</h5>
+                <p class="display-6 fw-bold">@Model.OperatorClaimedLeads</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm text-center">
+            <div class="card-body">
+                <h5 class="card-title">Converted Leads</h5>
+                <p class="display-6 fw-bold">@Model.OperatorConvertedLeads</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">Leads Status</div>
+            <div class="card-body">
+                <canvas id="leadsStatusChart"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    var ctx = document.getElementById('leadsStatusChart').getContext('2d');
+    var leadsStatusChart = new Chart(ctx, {
+        type: 'pie',
+        data: {
+            labels: ['Assigned', 'Completed', 'Claimed', 'Converted'],
+            datasets: [{
+                data: [
+                    @Model.OperatorAssignedLeads,
+                    @Model.OperatorCompletedLeads,
+                    @Model.OperatorClaimedLeads,
+                    @Model.OperatorConvertedLeads
+                ],
+                backgroundColor: ['#0d6efd', '#198754', '#ffc107', '#6c757d']
+            }]
+        }
+    });
+</script>

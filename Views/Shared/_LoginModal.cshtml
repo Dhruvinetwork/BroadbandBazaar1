@@ -1,0 +1,42 @@
+﻿@* Views/Shared/_LoginModal.cshtml *@
+
+<div class="modal fade" id="loginModal" tabindex="-1" aria-labelledby="loginModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="loginModalLabel">Login</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                @using (Html.BeginForm("Login", "Home", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <div class="mb-3">
+                        <label for="Username" class="form-label">Username</label>
+                        <input type="text" name="Username" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label for="Password" class="form-label">Password</label>
+                        <input type="password" name="Password" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Role</label>
+                        <div>
+                            <label class="form-check form-check-inline">
+                                <input type="radio" name="Role" value="Admin" class="form-check-input" checked /> Admin
+                            </label>
+                            <label class="form-check form-check-inline">
+                                <input type="radio" name="Role" value="Operator" class="form-check-input" /> Operator
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                }
+                @if (TempData["LoginError"] != null)
+                {
+                    <div class="alert alert-danger mt-3">@TempData["LoginError"]</div>
+                }
+            </div>
+        </div>
+    </div>
+</div>

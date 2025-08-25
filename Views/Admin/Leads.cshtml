@@ -1,0 +1,87 @@
+﻿@model BroadbandBazaar.Models.AdminLeadFilterViewModel
+
+@{
+    ViewBag.Title = "Leads";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";  // ✅ Admin panel layout
+}
+
+
+        <!-- Main Content -->
+        <div class="flex-grow-1 p-4">
+            <h2 class="mb-4">Leads</h2>
+
+            <!-- ✅ Filter Form -->
+            <form method="get" class="row g-2 mb-3">
+                <div class="col">
+                    <input type="text" name="serviceType" value="@Model.ServiceType" class="form-control" placeholder="Service Type" />
+                </div>
+                <div class="col">
+                    <input type="text" name="pinCode" value="@Model.PinCode" class="form-control" placeholder="Pin Code" />
+                </div>
+                <div class="col">
+                    <input type="text" name="status" value="@Model.Status" class="form-control" placeholder="Status" />
+                </div>
+                <div class="col">
+                    <button type="submit" class="btn btn-primary">Filter</button>
+                </div>
+            </form>
+
+            <!-- ✅ Leads Table -->
+            <table class="table table-bordered table-striped">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Mobile</th>
+                        <th>PinCode</th>
+                        <th>ServiceType</th>
+                        <th>Status</th>
+                        <th>Operator</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var lead in Model.Leads)
+                    {
+                        <tr>
+                            <td>@lead.Name</td>
+                            <td>@lead.Mobile</td>
+                            <td>@lead.PinCode</td>
+                            <td>@lead.ServiceType</td>
+                            <td>@lead.Status</td>
+                            <td>@lead.OperatorId</td>
+                            <td>
+                                @using (Html.BeginForm("UpdateLead", "Admin", FormMethod.Post))
+                                {
+                                    @Html.Hidden("leadId", lead.LeadId)
+                                    <input type="text" name="status" value="@lead.Status" class="form-control d-inline w-50" />
+                                    <input type="number" name="operatorId" value="@lead.OperatorId" class="form-control d-inline w-25" />
+                                    <button type="submit" class="btn btn-sm btn-success">Update</button>
+                                }
+                                @using (Html.BeginForm("DeleteLead", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Delete this lead?');" }))
+                                {
+                                    @Html.Hidden("leadId", lead.LeadId)
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <!-- ✅ Pagination -->
+            <nav>
+                <ul class="pagination">
+                    @{
+                        int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                        for (int i = 1; i <= totalPages; i++)
+                        {
+                            <li class="page-item @(i == Model.Page ? "active" : "")">
+                                <a class="page-link" href="@Url.Action("Leads", new { page = i, serviceType = Model.ServiceType, pinCode = Model.PinCode, status = Model.Status })">@i</a>
+                            </li>
+                        }
+                    }
+                </ul>
+            </nav>
+        </div>
+
+

@@ -1,0 +1,104 @@
+﻿@model BroadbandBazaar.Models.AdminDetailFilterViewModel
+
+@{
+    ViewBag.Title = "Operator Details";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";  // ✅ Admin panel layout
+}
+
+<!-- Main Content -->
+<div class="flex-grow-1 p-4">
+    <h2 class="mb-4">Operator Details</h2>
+
+    <!-- ✅ Filter Form -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col">
+            <input type="number" name="operatorId" value="@Model.OperatorId" class="form-control" placeholder="Operator ID" />
+        </div>
+        <div class="col">
+            <input type="text" name="companyName" value="@Model.CompanyName" class="form-control" placeholder="Company Name" />
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <!-- ✅ Operator Details Table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Detail ID</th>
+                <th>Operator ID</th>
+                <th>Operator Name</th>
+                <th>Company Name</th>
+                <th>GST Number</th>
+                <th>Address</th>
+                <th>No. of Members</th>
+                <th>Contact Email</th>
+                <th>Contact Phone</th>
+                <th>Website</th>
+                <th>Last Update</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Details != null && Model.Details.Any())
+            {
+                foreach (var d in Model.Details)
+                {
+                    <tr>
+                        <td>@d.DetailId</td>
+                        <td>@d.OperatorId</td>
+                        <td>@d.OperatorName</td>
+                        <td>@d.CompanyName</td>
+                        <td>@d.GSTNumber</td>
+                        <td>@d.Address</td>
+                        <td>@d.NoOfMembers</td>
+                        <td>@d.ContactEmail</td>
+                        <td>@d.ContactPhone</td>
+                        <td>@d.Website</td>
+                        <td>@d.LastUpdate</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateOperator", "Admin", FormMethod.Post))
+                            {
+                                @Html.Hidden("detailId", d.DetailId)
+                                <input type="text" name="companyName" value="@d.CompanyName" class="form-control d-inline w-50" />
+                                <button type="submit" class="btn btn-sm btn-success">Update</button>
+                            }
+                            @using (Html.BeginForm("DeleteOperator", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Delete this operator?');" }))
+                            {
+                                @Html.Hidden("detailId", d.DetailId)
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="12" class="text-center">No records found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- ✅ Pagination -->
+    @if (Model.TotalCount > Model.PageSize)
+    {
+        int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+        <nav>
+            <ul class="pagination">
+                @for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Details", new {
+                            page = i,
+                            operatorId = Model.OperatorId,
+                            companyName = Model.CompanyName      
+                        })">@i</a>
+                    </li>
+                }
+            </ul>
+        </nav>
+    }
+</div>

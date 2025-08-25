@@ -1,0 +1,95 @@
+﻿@model BroadbandBazaar.Models.AdminLocationFilterViewModel
+@{
+    ViewBag.Title = "Locations";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<!-- Main Content -->
+<div class="flex-grow-1 p-4">
+    <h2 class="mb-4">Locations</h2>
+
+    <!-- ✅ Filter Form -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col">
+            <input type="text" name="areaName" value="@Model.AreaName" class="form-control" placeholder="Area Name" />
+        </div>
+        <div class="col">
+            <input type="text" name="city" value="@Model.City" class="form-control" placeholder="City" />
+        </div>
+        <div class="col">
+            <input type="text" name="state" value="@Model.State" class="form-control" placeholder="State" />
+        </div>
+        <div class="col">
+            <input type="text" name="pinCode" value="@Model.PinCode" class="form-control" placeholder="Pin Code" />
+        </div>
+        <div class="col">
+            <input type="text" name="status" value="@Model.Status" class="form-control" placeholder="Status" />
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </form>
+
+    <!-- ✅ Locations Table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>OperatorId</th>
+                <th>LocationId</th>
+                <th>Area Name</th>
+                <th>City</th>
+                <th>State</th>
+                <th>Pin Code</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var loc in Model.Locations)
+            {
+                <tr>
+                    <td>@loc.OperatorId</td>
+                    <td>@loc.LocationId</td>
+                    <td>@loc.AreaName</td>
+                    <td>@loc.City</td>
+                    <td>@loc.State</td>
+                    <td>@loc.PinCode</td>
+                    <td>@loc.Status</td>
+                    <td>
+                        @using (Html.BeginForm("UpdateLocation", "Admin", FormMethod.Post))
+                        {
+                            @Html.Hidden("locationId", loc.LocationId)
+                            <input type="text" name="status" value="@loc.Status" class="form-control d-inline w-50" />
+                            <button type="submit" class="btn btn-sm btn-success">Update</button>
+                        }
+                        @using (Html.BeginForm("DeleteLocation", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Delete this location?');" }))
+                        {
+                            @Html.Hidden("locationId", loc.LocationId)
+                            <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- ✅ Pagination -->
+    <nav>
+        <ul class="pagination">
+            @{
+                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Locations", new { page = i, areaName = Model.AreaName, city = Model.City, state = Model.State, pinCode = Model.PinCode, status = Model.Status })">@i</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+
+    <!-- ✅ Placeholder for Geofencing -->
+    <div class="border rounded p-3 text-center bg-light mt-3">
+        <em>📍 Map Geofencing integration here</em>
+    </div>
+</div>

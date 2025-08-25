@@ -1,0 +1,27 @@
+@model BroadbandBazaar.Models.MemberViewModel
+
+<h2>Member Details</h2>
+<table class="table">
+    <tr>
+        <th>Name</th>
+        <td>@Model.Name</td>
+    </tr>
+    <tr>
+        <th>Contact</th>
+        <td>@Model.Mobile</td>
+    </tr>
+    <tr>
+        <th>Area</th>
+        <td>@Model.Area</td>
+    </tr>
+    <tr>
+        <th>Pin Code</th>
+        <td>@Model.PinCode</td>
+    </tr>
+    <tr>
+        <th>Active</th>
+        <td>@Model.IsActive</td>
+    </tr>
+    <!-- Add more fields as needed -->
+</table>
+<a href="@Url.Action("Members")" class="btn btn-secondary">Back to Members</a>

@@ -1,0 +1,46 @@
+﻿@model List<BroadbandBazaar.Models.ServiceViewModel>
+@{
+    ViewBag.Title = "My Service";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+<div class="table-responsive">
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Service Type</th>
+                <th>Plan Name</th>
+                <th>Details</th>
+                <th>Area</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var service in Model)
+                {
+                    <tr>
+                        <td>@service.ServiceType</td>
+                        <td>@service.ServiceName</td>
+                        <td>@service.Details</td>
+                        <td>@service.Area</td>
+                        <td>₹@service.Price</td>
+                        <td>@(service.Status)</td>
+                        <td>
+                            <button class="btn btn-sm btn-warning">Edit</button>
+                            <button class="btn btn-sm btn-danger">Delete</button>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No services found</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

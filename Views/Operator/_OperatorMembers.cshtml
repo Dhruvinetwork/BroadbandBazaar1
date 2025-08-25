@@ -1,0 +1,55 @@
+@model IEnumerable<BroadbandBazaar.Models.MemberViewModel>
+@{
+    ViewBag.Title = "My Members";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+<div class="mb-3">
+    <h5>Add Member</h5>
+    <form class="row g-2 mb-3">
+        <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Name" required>
+        </div>
+        <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Mobile No." required>
+        </div>
+        <div class="col-md-2">
+            <button type="button" class="btn btn-success w-100">Register (OTP)</button>
+        </div>
+    </form>
+</div>
+<h5>Members List</h5>
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Mobile</th>
+            <th>Rights</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var member in Model)
+            {
+                <tr>
+                    <td>@member.Name</td>
+                    <td>@member.Mobile</td>
+                    <td>
+                        <input type="checkbox" @(member.IsActive ? "checked" : "") /> Enabled
+                    </td>
+                    <td>
+                        <button class="btn btn-sm btn-warning">Edit</button>
+                        <button class="btn btn-sm btn-danger">Delete</button>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center">No members found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

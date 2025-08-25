@@ -1,0 +1,1424 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+    <Schema Namespace="BroadBandBazaarDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="AdminId" />
+          </Key>
+          <Property Name="AdminId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="Balances">
+          <Key>
+            <PropertyRef Name="BalanceId" />
+          </Key>
+          <Property Name="BalanceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OperatorId" Type="int" />
+          <Property Name="Balance" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="LastUpdate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Details">
+          <Key>
+            <PropertyRef Name="DetailId" />
+          </Key>
+          <Property Name="DetailId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OperatorId" Type="int" Nullable="false" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+          <Property Name="NoOfMembers" Type="int" />
+          <Property Name="CompanyName" Type="nvarchar" MaxLength="150" />
+          <Property Name="GSTNumber" Type="nvarchar" MaxLength="50" />
+          <Property Name="ContactEmail" Type="nvarchar" MaxLength="150" />
+          <Property Name="ContactPhone" Type="nvarchar" MaxLength="20" />
+          <Property Name="Website" Type="nvarchar" MaxLength="150" />
+          <Property Name="LastUpdate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="dishtv_enquiries">
+          <Key>
+            <PropertyRef Name="DishTVEnquiryId" />
+          </Key>
+          <Property Name="DishTVEnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EnquiryId" Type="int" />
+          <Property Name="DishOperator" Type="nvarchar" MaxLength="100" />
+          <Property Name="TypeOfEnquiry" Type="nvarchar" MaxLength="20" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Enquiry">
+          <Key>
+            <PropertyRef Name="EnquiryId" />
+          </Key>
+          <Property Name="EnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" />
+          <Property Name="Source" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="internet_enquiries">
+          <Key>
+            <PropertyRef Name="InternetEnquiryId" />
+          </Key>
+          <Property Name="InternetEnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EnquiryId" Type="int" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="PinCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="Address" Type="nvarchar" MaxLength="255" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Invoice">
+          <Key>
+            <PropertyRef Name="InvoiceId" />
+          </Key>
+          <Property Name="InvoiceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Amount" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="DateIssued" Type="date" />
+          <Property Name="OperatorId" Type="int" />
+        </EntityType>
+        <EntityType Name="Lead">
+          <Key>
+            <PropertyRef Name="LeadId" />
+          </Key>
+          <Property Name="LeadId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="PinCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="AreaName" Type="nvarchar" MaxLength="100" />
+          <Property Name="OTP" Type="nvarchar" MaxLength="10" />
+          <Property Name="IsVerified" Type="bit" />
+          <Property Name="AttemptCount" Type="int" />
+          <Property Name="IsSatisfied" Type="bit" />
+          <Property Name="OperatorId" Type="int" />
+          <Property Name="EnquiryId" Type="int" />
+          <Property Name="CreatedAt" Type="datetime" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="Location" Type="nvarchar" MaxLength="200" />
+          <Property Name="ServiceType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="LeadClaim">
+          <Key>
+            <PropertyRef Name="LeadClaimId" />
+          </Key>
+          <Property Name="LeadClaimId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="LeadId" Type="int" />
+          <Property Name="OperatorId" Type="int" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="IsLocked" Type="bit" />
+          <Property Name="ClaimedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Locations">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="AreaName" Type="nvarchar" MaxLength="100" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" />
+          <Property Name="State" Type="nvarchar" MaxLength="100" />
+          <Property Name="PinCode" Type="nvarchar" MaxLength="10" />
+          <Property Name="Status" Type="nvarchar" MaxLength="20" />
+          <Property Name="OperatorId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Members">
+          <Key>
+            <PropertyRef Name="MemberId" />
+          </Key>
+          <Property Name="MemberId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="15" Nullable="false" />
+          <Property Name="JoinDate" Type="datetime" Nullable="false" />
+          <Property Name="OperatorId" Type="int" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Operator">
+          <Key>
+            <PropertyRef Name="OperatorId" />
+          </Key>
+          <Property Name="OperatorId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="Email" Type="nvarchar" MaxLength="100" />
+          <Property Name="PasswordHash" Type="nvarchar" MaxLength="255" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="20" />
+          <Property Name="Location" Type="nvarchar" MaxLength="200" />
+          <Property Name="JoinDate" Type="datetime" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsVerified" Type="bit" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OperatorArea">
+          <Key>
+            <PropertyRef Name="OperatorAreaId" />
+          </Key>
+          <Property Name="OperatorAreaId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OperatorId" Type="int" />
+          <Property Name="AreaName" Type="nvarchar" MaxLength="100" />
+          <Property Name="PinCode" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="State" Type="nvarchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="OperatorMember">
+          <Key>
+            <PropertyRef Name="OperatorMemberId" />
+          </Key>
+          <Property Name="OperatorMemberId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OperatorId" Type="int" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" />
+          <Property Name="Contact" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="ott_enquiries">
+          <Key>
+            <PropertyRef Name="OttEnquiryId" />
+          </Key>
+          <Property Name="OttEnquiryId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EnquiryId" Type="int" />
+          <Property Name="OttPlatform" Type="nvarchar" MaxLength="100" />
+          <Property Name="TypeOfEnquiry" Type="nvarchar" MaxLength="20" />
+          <Property Name="CustomerName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Mobile" Type="nvarchar" MaxLength="15" />
+          <Property Name="CreatedAt" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Reports">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Title" Type="nvarchar" MaxLength="200" Nullable="false" />
+          <Property Name="GeneratedOn" Type="datetime" Nullable="false" />
+          <Property Name="GeneratedBy" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="ReportType" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Data" Type="nvarchar(max)" />
+          <Property Name="OperatorId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Services">
+          <Key>
+            <PropertyRef Name="ServiceId" />
+          </Key>
+          <Property Name="ServiceId" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ServiceName" Type="nvarchar" MaxLength="100" />
+          <Property Name="Description" Type="nvarchar" MaxLength="500" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="nvarchar" MaxLength="50" />
+          <Property Name="OperatorId" Type="int" />
+          <Property Name="ServiceType" Type="nvarchar" MaxLength="50" />
+          <Property Name="Details" Type="nvarchar" MaxLength="200" />
+          <Property Name="Area" Type="nvarchar" MaxLength="200" />
+          <Property Name="Speed" Type="varchar" MaxLength="50" />
+          <Property Name="Validity" Type="int" Nullable="false" />
+          <Property Name="DataLimit" Type="varchar" MaxLength="50" />
+          <Property Name="Channels" Type="varchar(max)" />
+          <Property Name="OTTPlatforms" Type="varchar(max)" />
+          <Property Name="Features" Type="varchar(max)" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="UpdatedDate" Type="datetime" />
+          <Property Name="Rating" Type="decimal" Precision="3" Scale="2" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <Association Name="FK__Balances__Operat__6FE99F9F">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Balances" Type="Self.Balances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Balances">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__dishtv_en__Enqui__619B8048">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="dishtv_enquiries" Type="Self.dishtv_enquiries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="dishtv_enquiries">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__internet___Enqui__66603565">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="internet_enquiries" Type="Self.internet_enquiries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="internet_enquiries">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Invoice__Operato__4F7CD00D">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Invoice" Type="Self.Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Invoice">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lead__EnquiryId__46E78A0C">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1" />
+          <End Role="Lead" Type="Self.Lead" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="Lead">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lead__OperatorId__45F365D3">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Lead" Type="Self.Lead" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Lead">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeadClaim__LeadI__4BAC3F29">
+          <End Role="Lead" Type="Self.Lead" Multiplicity="0..1" />
+          <End Role="LeadClaim" Type="Self.LeadClaim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lead">
+              <PropertyRef Name="LeadId" />
+            </Principal>
+            <Dependent Role="LeadClaim">
+              <PropertyRef Name="LeadId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeadClaim__Opera__4CA06362">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="LeadClaim" Type="Self.LeadClaim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="LeadClaim">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Locations__Opera__4E53A1AA">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="1" />
+          <End Role="Locations" Type="Self.Locations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Locations">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Members__Operato__02FC7413">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="1" />
+          <End Role="Members" Type="Self.Members" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Members">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OperatorA__Opera__3E52440B">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="OperatorArea" Type="Self.OperatorArea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="OperatorArea">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OperatorM__Opera__3B75D760">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="OperatorMember" Type="Self.OperatorMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="OperatorMember">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ott_enqui__Enqui__5CD6CB2B">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ott_enquiries" Type="Self.ott_enquiries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="ott_enquiries">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Operator">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="Details" Type="Self.Details" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Details">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Reports_Operators">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="1" />
+          <End Role="Reports" Type="Self.Reports" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Reports">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Services_Operators">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Services" Type="Self.Services" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Services">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Function Name="fn_diagramobjects" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" ReturnType="int" />
+        <Function Name="sp_alterdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_creatediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="version" Type="int" Mode="In" />
+          <Parameter Name="definition" Type="varbinary(max)" Mode="In" />
+        </Function>
+        <Function Name="sp_dropdiagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagramdefinition" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_helpdiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+        </Function>
+        <Function Name="sp_renamediagram" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="diagramname" Type="nvarchar" Mode="In" />
+          <Parameter Name="owner_id" Type="int" Mode="In" />
+          <Parameter Name="new_diagramname" Type="nvarchar" Mode="In" />
+        </Function>
+        <Function Name="sp_upgraddiagrams" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo" />
+        <EntityContainer Name="BroadBandBazaarDBModelStoreContainer">
+          <EntitySet Name="Admin" EntityType="Self.Admin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Balances" EntityType="Self.Balances" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Details" EntityType="Self.Details" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="dishtv_enquiries" EntityType="Self.dishtv_enquiries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Enquiry" EntityType="Self.Enquiry" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="internet_enquiries" EntityType="Self.internet_enquiries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Invoice" EntityType="Self.Invoice" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Lead" EntityType="Self.Lead" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="LeadClaim" EntityType="Self.LeadClaim" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Locations" EntityType="Self.Locations" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Members" EntityType="Self.Members" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Operator" EntityType="Self.Operator" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OperatorArea" EntityType="Self.OperatorArea" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OperatorMember" EntityType="Self.OperatorMember" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ott_enquiries" EntityType="Self.ott_enquiries" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Reports" EntityType="Self.Reports" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Services" EntityType="Self.Services" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Balances__Operat__6FE99F9F" Association="Self.FK__Balances__Operat__6FE99F9F">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Balances" EntitySet="Balances" />
+          </AssociationSet>
+          <AssociationSet Name="FK__dishtv_en__Enqui__619B8048" Association="Self.FK__dishtv_en__Enqui__619B8048">
+            <End Role="Enquiry" EntitySet="Enquiry" />
+            <End Role="dishtv_enquiries" EntitySet="dishtv_enquiries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__internet___Enqui__66603565" Association="Self.FK__internet___Enqui__66603565">
+            <End Role="Enquiry" EntitySet="Enquiry" />
+            <End Role="internet_enquiries" EntitySet="internet_enquiries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Invoice__Operato__4F7CD00D" Association="Self.FK__Invoice__Operato__4F7CD00D">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Invoice" EntitySet="Invoice" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lead__EnquiryId__46E78A0C" Association="Self.FK__Lead__EnquiryId__46E78A0C">
+            <End Role="Enquiry" EntitySet="Enquiry" />
+            <End Role="Lead" EntitySet="Lead" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lead__OperatorId__45F365D3" Association="Self.FK__Lead__OperatorId__45F365D3">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Lead" EntitySet="Lead" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeadClaim__LeadI__4BAC3F29" Association="Self.FK__LeadClaim__LeadI__4BAC3F29">
+            <End Role="Lead" EntitySet="Lead" />
+            <End Role="LeadClaim" EntitySet="LeadClaim" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeadClaim__Opera__4CA06362" Association="Self.FK__LeadClaim__Opera__4CA06362">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="LeadClaim" EntitySet="LeadClaim" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Locations__Opera__4E53A1AA" Association="Self.FK__Locations__Opera__4E53A1AA">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Locations" EntitySet="Locations" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Members__Operato__02FC7413" Association="Self.FK__Members__Operato__02FC7413">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Members" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OperatorA__Opera__3E52440B" Association="Self.FK__OperatorA__Opera__3E52440B">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="OperatorArea" EntitySet="OperatorArea" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OperatorM__Opera__3B75D760" Association="Self.FK__OperatorM__Opera__3B75D760">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="OperatorMember" EntitySet="OperatorMember" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ott_enqui__Enqui__5CD6CB2B" Association="Self.FK__ott_enqui__Enqui__5CD6CB2B">
+            <End Role="Enquiry" EntitySet="Enquiry" />
+            <End Role="ott_enquiries" EntitySet="ott_enquiries" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Operator" Association="Self.FK_Operator">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Details" EntitySet="Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Reports_Operators" Association="Self.FK_Reports_Operators">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Reports" EntitySet="Reports" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Services_Operators" Association="Self.FK_Services_Operators">
+            <End Role="Operator" EntitySet="Operator" />
+            <End Role="Services" EntitySet="Services" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema></edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="BroadBandBazaarDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Admin">
+          <Key>
+            <PropertyRef Name="AdminId" />
+          </Key>
+          <Property Name="AdminId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Username" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Balances">
+          <Key>
+            <PropertyRef Name="BalanceId" />
+          </Key>
+          <Property Name="BalanceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="Balance" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="LastUpdate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__Balances__Operat__6FE99F9F" FromRole="Balances" ToRole="Operator" />
+        </EntityType>
+        <EntityType Name="dishtv_enquiries">
+          <Key>
+            <PropertyRef Name="DishTVEnquiryId" />
+          </Key>
+          <Property Name="DishTVEnquiryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EnquiryId" Type="Int32" />
+          <Property Name="DishOperator" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TypeOfEnquiry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Enquiry" Relationship="Self.FK__dishtv_en__Enqui__619B8048" FromRole="dishtv_enquiries" ToRole="Enquiry" />
+        </EntityType>
+        <EntityType Name="Enquiry">
+          <Key>
+            <PropertyRef Name="EnquiryId" />
+          </Key>
+          <Property Name="EnquiryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Source" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="dishtv_enquiries" Relationship="Self.FK__dishtv_en__Enqui__619B8048" FromRole="Enquiry" ToRole="dishtv_enquiries" />
+          <NavigationProperty Name="internet_enquiries" Relationship="Self.FK__internet___Enqui__66603565" FromRole="Enquiry" ToRole="internet_enquiries" />
+          <NavigationProperty Name="Leads" Relationship="Self.FK__Lead__EnquiryId__46E78A0C" FromRole="Enquiry" ToRole="Lead" />
+          <NavigationProperty Name="ott_enquiries" Relationship="Self.FK__ott_enqui__Enqui__5CD6CB2B" FromRole="Enquiry" ToRole="ott_enquiries" />
+        </EntityType>
+        <EntityType Name="internet_enquiries">
+          <Key>
+            <PropertyRef Name="InternetEnquiryId" />
+          </Key>
+          <Property Name="InternetEnquiryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EnquiryId" Type="Int32" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="PinCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Enquiry" Relationship="Self.FK__internet___Enqui__66603565" FromRole="internet_enquiries" ToRole="Enquiry" />
+        </EntityType>
+        <EntityType Name="Invoice">
+          <Key>
+            <PropertyRef Name="InvoiceId" />
+          </Key>
+          <Property Name="InvoiceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Amount" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="DateIssued" Type="DateTime" Precision="0" />
+          <Property Name="OperatorId" Type="Int32" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__Invoice__Operato__4F7CD00D" FromRole="Invoice" ToRole="Operator" />
+        </EntityType>
+        <EntityType Name="Lead">
+          <Key>
+            <PropertyRef Name="LeadId" />
+          </Key>
+          <Property Name="LeadId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="PinCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="AreaName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="OTP" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="IsVerified" Type="Boolean" />
+          <Property Name="AttemptCount" Type="Int32" />
+          <Property Name="IsSatisfied" Type="Boolean" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="EnquiryId" Type="Int32" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="ServiceType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Enquiry" Relationship="Self.FK__Lead__EnquiryId__46E78A0C" FromRole="Lead" ToRole="Enquiry" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__Lead__OperatorId__45F365D3" FromRole="Lead" ToRole="Operator" />
+          <NavigationProperty Name="LeadClaims" Relationship="Self.FK__LeadClaim__LeadI__4BAC3F29" FromRole="Lead" ToRole="LeadClaim" />
+        </EntityType>
+        <EntityType Name="LeadClaim">
+          <Key>
+            <PropertyRef Name="LeadClaimId" />
+          </Key>
+          <Property Name="LeadClaimId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="LeadId" Type="Int32" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="IsLocked" Type="Boolean" />
+          <Property Name="ClaimedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Lead" Relationship="Self.FK__LeadClaim__LeadI__4BAC3F29" FromRole="LeadClaim" ToRole="Lead" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__LeadClaim__Opera__4CA06362" FromRole="LeadClaim" ToRole="Operator" />
+        </EntityType>
+        <EntityType Name="Location">
+          <Key>
+            <PropertyRef Name="LocationId" />
+          </Key>
+          <Property Name="LocationId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="AreaName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PinCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="OperatorId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Operator" Relationship="BroadBandBazaarDBModel.FK__Locations__Opera__4E53A1AA" FromRole="Location" ToRole="Operator" />
+        </EntityType>
+        <EntityType Name="Member">
+          <Key>
+            <PropertyRef Name="MemberId" />
+          </Key>
+          <Property Name="MemberId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="JoinDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="OperatorId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__Members__Operato__02FC7413" FromRole="Members" ToRole="Operator" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Operator">
+          <Key>
+            <PropertyRef Name="OperatorId" />
+          </Key>
+          <Property Name="OperatorId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PasswordHash" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Location" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="JoinDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Balances" Relationship="Self.FK__Balances__Operat__6FE99F9F" FromRole="Operator" ToRole="Balances" />
+          <NavigationProperty Name="Invoices" Relationship="Self.FK__Invoice__Operato__4F7CD00D" FromRole="Operator" ToRole="Invoice" />
+          <NavigationProperty Name="Leads" Relationship="Self.FK__Lead__OperatorId__45F365D3" FromRole="Operator" ToRole="Lead" />
+          <NavigationProperty Name="LeadClaims" Relationship="Self.FK__LeadClaim__Opera__4CA06362" FromRole="Operator" ToRole="LeadClaim" />
+          <NavigationProperty Name="Members" Relationship="Self.FK__Members__Operato__02FC7413" FromRole="Operator" ToRole="Members" />
+          <NavigationProperty Name="OperatorAreas" Relationship="Self.FK__OperatorA__Opera__3E52440B" FromRole="Operator" ToRole="OperatorArea" />
+          <NavigationProperty Name="OperatorMembers" Relationship="Self.FK__OperatorM__Opera__3B75D760" FromRole="Operator" ToRole="OperatorMember" />
+          <Property Name="Username" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Reports" Relationship="BroadBandBazaarDBModel.FK_Reports_Operators" FromRole="Operator" ToRole="Report" />
+          <Property Name="IsVerified" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Locations" Relationship="BroadBandBazaarDBModel.FK__Locations__Opera__4E53A1AA" FromRole="Operator" ToRole="Location" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Details" Relationship="BroadBandBazaarDBModel.FK_Operator" FromRole="Operator" ToRole="Detail" />
+          <NavigationProperty Name="Services" Relationship="BroadBandBazaarDBModel.FK_Services_Operators" FromRole="Operator" ToRole="Service" />
+        </EntityType>
+        <EntityType Name="OperatorArea">
+          <Key>
+            <PropertyRef Name="OperatorAreaId" />
+          </Key>
+          <Property Name="OperatorAreaId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="AreaName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="PinCode" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="State" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__OperatorA__Opera__3E52440B" FromRole="OperatorArea" ToRole="Operator" />
+        </EntityType>
+        <EntityType Name="OperatorMember">
+          <Key>
+            <PropertyRef Name="OperatorMemberId" />
+          </Key>
+          <Property Name="OperatorMemberId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="Name" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Contact" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Operator" Relationship="Self.FK__OperatorM__Opera__3B75D760" FromRole="OperatorMember" ToRole="Operator" />
+        </EntityType>
+        <EntityType Name="ott_enquiries">
+          <Key>
+            <PropertyRef Name="OttEnquiryId" />
+          </Key>
+          <Property Name="OttEnquiryId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EnquiryId" Type="Int32" />
+          <Property Name="OttPlatform" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TypeOfEnquiry" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="CustomerName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Mobile" Type="String" MaxLength="15" FixedLength="false" Unicode="true" />
+          <Property Name="CreatedAt" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Enquiry" Relationship="Self.FK__ott_enqui__Enqui__5CD6CB2B" FromRole="ott_enquiries" ToRole="Enquiry" />
+        </EntityType>
+        <EntityType Name="Service">
+          <Key>
+            <PropertyRef Name="ServiceId" />
+          </Key>
+          <Property Name="ServiceId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ServiceName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Description" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" />
+          <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="OperatorId" Type="Int32" />
+          <Property Name="ServiceType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Details" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Area" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Speed" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Validity" Type="Int32" Nullable="false" />
+          <Property Name="DataLimit" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Channels" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="OTTPlatforms" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="Features" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdatedDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Operator" Relationship="BroadBandBazaarDBModel.FK_Services_Operators" FromRole="Service" ToRole="Operator" />
+          <Property Name="Rating" Type="Decimal" Precision="3" Scale="2" />
+        </EntityType>
+        <EntityType Name="sysdiagram">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <Association Name="FK__Balances__Operat__6FE99F9F">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Balances" Type="BroadBandBazaarDBModel.Balances" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Balances">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__dishtv_en__Enqui__619B8048">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="dishtv_enquiries" Type="Self.dishtv_enquiries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="dishtv_enquiries">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__internet___Enqui__66603565">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="internet_enquiries" Type="Self.internet_enquiries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="internet_enquiries">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lead__EnquiryId__46E78A0C">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1" />
+          <End Role="Lead" Type="Self.Lead" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="Lead">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ott_enqui__Enqui__5CD6CB2B">
+          <End Role="Enquiry" Type="Self.Enquiry" Multiplicity="0..1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Role="ott_enquiries" Type="Self.ott_enquiries" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Enquiry">
+              <PropertyRef Name="EnquiryId" />
+            </Principal>
+            <Dependent Role="ott_enquiries">
+              <PropertyRef Name="EnquiryId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Invoice__Operato__4F7CD00D">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Invoice" Type="Self.Invoice" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Invoice">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Lead__OperatorId__45F365D3">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="Lead" Type="Self.Lead" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Lead">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeadClaim__LeadI__4BAC3F29">
+          <End Role="Lead" Type="Self.Lead" Multiplicity="0..1" />
+          <End Role="LeadClaim" Type="Self.LeadClaim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Lead">
+              <PropertyRef Name="LeadId" />
+            </Principal>
+            <Dependent Role="LeadClaim">
+              <PropertyRef Name="LeadId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__LeadClaim__Opera__4CA06362">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="LeadClaim" Type="Self.LeadClaim" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="LeadClaim">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Members__Operato__02FC7413">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="1" />
+          <End Role="Members" Type="Self.Member" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Members">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OperatorA__Opera__3E52440B">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="OperatorArea" Type="Self.OperatorArea" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="OperatorArea">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__OperatorM__Opera__3B75D760">
+          <End Role="Operator" Type="Self.Operator" Multiplicity="0..1" />
+          <End Role="OperatorMember" Type="Self.OperatorMember" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="OperatorMember">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="BroadBandBazaarDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Admins" EntityType="Self.Admin" />
+          <EntitySet Name="Balances1" EntityType="BroadBandBazaarDBModel.Balances" />
+          <EntitySet Name="dishtv_enquiries" EntityType="Self.dishtv_enquiries" />
+          <EntitySet Name="Enquiries" EntityType="Self.Enquiry" />
+          <EntitySet Name="internet_enquiries" EntityType="Self.internet_enquiries" />
+          <EntitySet Name="Invoices" EntityType="Self.Invoice" />
+          <EntitySet Name="Leads" EntityType="Self.Lead" />
+          <EntitySet Name="LeadClaims" EntityType="Self.LeadClaim" />
+          <EntitySet Name="Locations" EntityType="Self.Location" />
+          <EntitySet Name="Members" EntityType="Self.Member" />
+          <EntitySet Name="Operators" EntityType="Self.Operator" />
+          <EntitySet Name="OperatorAreas" EntityType="Self.OperatorArea" />
+          <EntitySet Name="OperatorMembers" EntityType="Self.OperatorMember" />
+          <EntitySet Name="ott_enquiries" EntityType="Self.ott_enquiries" />
+          <EntitySet Name="Services" EntityType="Self.Service" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagram" />
+          <AssociationSet Name="FK__Balances__Operat__6FE99F9F" Association="Self.FK__Balances__Operat__6FE99F9F">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Balances" EntitySet="Balances1" />
+          </AssociationSet>
+          <AssociationSet Name="FK__dishtv_en__Enqui__619B8048" Association="Self.FK__dishtv_en__Enqui__619B8048">
+            <End Role="Enquiry" EntitySet="Enquiries" />
+            <End Role="dishtv_enquiries" EntitySet="dishtv_enquiries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__internet___Enqui__66603565" Association="Self.FK__internet___Enqui__66603565">
+            <End Role="Enquiry" EntitySet="Enquiries" />
+            <End Role="internet_enquiries" EntitySet="internet_enquiries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lead__EnquiryId__46E78A0C" Association="Self.FK__Lead__EnquiryId__46E78A0C">
+            <End Role="Enquiry" EntitySet="Enquiries" />
+            <End Role="Lead" EntitySet="Leads" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ott_enqui__Enqui__5CD6CB2B" Association="Self.FK__ott_enqui__Enqui__5CD6CB2B">
+            <End Role="Enquiry" EntitySet="Enquiries" />
+            <End Role="ott_enquiries" EntitySet="ott_enquiries" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Invoice__Operato__4F7CD00D" Association="Self.FK__Invoice__Operato__4F7CD00D">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Invoice" EntitySet="Invoices" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Lead__OperatorId__45F365D3" Association="Self.FK__Lead__OperatorId__45F365D3">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Lead" EntitySet="Leads" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeadClaim__LeadI__4BAC3F29" Association="Self.FK__LeadClaim__LeadI__4BAC3F29">
+            <End Role="Lead" EntitySet="Leads" />
+            <End Role="LeadClaim" EntitySet="LeadClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK__LeadClaim__Opera__4CA06362" Association="Self.FK__LeadClaim__Opera__4CA06362">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="LeadClaim" EntitySet="LeadClaims" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Members__Operato__02FC7413" Association="Self.FK__Members__Operato__02FC7413">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Members" EntitySet="Members" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OperatorA__Opera__3E52440B" Association="Self.FK__OperatorA__Opera__3E52440B">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="OperatorArea" EntitySet="OperatorAreas" />
+          </AssociationSet>
+          <AssociationSet Name="FK__OperatorM__Opera__3B75D760" Association="Self.FK__OperatorM__Opera__3B75D760">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="OperatorMember" EntitySet="OperatorMembers" />
+          </AssociationSet>
+          <FunctionImport Name="sp_alterdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_creatediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="version" Mode="In" Type="Int32" />
+            <Parameter Name="definition" Mode="In" Type="Binary" />
+          </FunctionImport>
+          <FunctionImport Name="sp_dropdiagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagramdefinition" ReturnType="Collection(BroadBandBazaarDBModel.sp_helpdiagramdefinition_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_helpdiagrams" ReturnType="Collection(BroadBandBazaarDBModel.sp_helpdiagrams_Result)">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+          </FunctionImport>
+          <FunctionImport Name="sp_renamediagram">
+            <Parameter Name="diagramname" Mode="In" Type="String" />
+            <Parameter Name="owner_id" Mode="In" Type="Int32" />
+            <Parameter Name="new_diagramname" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="sp_upgraddiagrams" />
+          <EntitySet Name="Reports" EntityType="BroadBandBazaarDBModel.Report" />
+          <AssociationSet Name="FK_Reports_Operators" Association="BroadBandBazaarDBModel.FK_Reports_Operators">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Report" EntitySet="Reports" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Locations__Opera__4E53A1AA" Association="BroadBandBazaarDBModel.FK__Locations__Opera__4E53A1AA">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Location" EntitySet="Locations" />
+          </AssociationSet>
+          <EntitySet Name="Details" EntityType="BroadBandBazaarDBModel.Detail" />
+          <AssociationSet Name="FK_Operator" Association="BroadBandBazaarDBModel.FK_Operator">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Detail" EntitySet="Details" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Services_Operators" Association="BroadBandBazaarDBModel.FK_Services_Operators">
+            <End Role="Operator" EntitySet="Operators" />
+            <End Role="Service" EntitySet="Services" />
+          </AssociationSet>
+        </EntityContainer>
+        <ComplexType Name="sp_helpdiagramdefinition_Result">
+          <Property Type="Int32" Name="version" Nullable="true" />
+          <Property Type="Binary" Name="definition" Nullable="true" />
+        </ComplexType>
+        <ComplexType Name="sp_helpdiagrams_Result">
+          <Property Type="String" Name="Database" Nullable="true" MaxLength="128" />
+          <Property Type="String" Name="Name" Nullable="false" MaxLength="128" />
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="Owner" Nullable="true" MaxLength="128" />
+          <Property Type="Int32" Name="OwnerID" Nullable="false" />
+        </ComplexType>
+        <EntityType Name="Report">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Title" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="GeneratedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="GeneratedBy" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="ReportType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="OperatorId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Operator" Relationship="BroadBandBazaarDBModel.FK_Reports_Operators" FromRole="Report" ToRole="Operator" />
+        </EntityType>
+        <Association Name="FK_Reports_Operators">
+          <End Type="BroadBandBazaarDBModel.Operator" Role="Operator" Multiplicity="1" />
+          <End Type="BroadBandBazaarDBModel.Report" Role="Report" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Report">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Locations__Opera__4E53A1AA">
+          <End Type="BroadBandBazaarDBModel.Operator" Role="Operator" Multiplicity="1" />
+          <End Type="BroadBandBazaarDBModel.Location" Role="Location" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Location">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Detail">
+          <Key>
+            <PropertyRef Name="DetailId" />
+          </Key>
+          <Property Name="DetailId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OperatorId" Type="Int32" Nullable="false" />
+          <Property Name="Address" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="NoOfMembers" Type="Int32" />
+          <Property Name="CompanyName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="GSTNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ContactEmail" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="ContactPhone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Website" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="LastUpdate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Operator" Relationship="BroadBandBazaarDBModel.FK_Operator" FromRole="Detail" ToRole="Operator" />
+        </EntityType>
+        <Association Name="FK_Operator">
+          <End Type="BroadBandBazaarDBModel.Operator" Role="Operator" Multiplicity="1">
+            <OnDelete Action="Cascade" />
+          </End>
+          <End Type="BroadBandBazaarDBModel.Detail" Role="Detail" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Detail">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Services_Operators">
+          <End Type="BroadBandBazaarDBModel.Operator" Role="Operator" Multiplicity="0..1" />
+          <End Type="BroadBandBazaarDBModel.Service" Role="Service" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Operator">
+              <PropertyRef Name="OperatorId" />
+            </Principal>
+            <Dependent Role="Service">
+              <PropertyRef Name="OperatorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="BroadBandBazaarDBModelStoreContainer" CdmEntityContainer="BroadBandBazaarDBEntities">
+          <EntitySetMapping Name="Admins">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Admin">
+              <MappingFragment StoreEntitySet="Admin">
+                <ScalarProperty Name="AdminId" ColumnName="AdminId" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Balances1">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Balances">
+              <MappingFragment StoreEntitySet="Balances">
+                <ScalarProperty Name="BalanceId" ColumnName="BalanceId" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="Balance" ColumnName="Balance" />
+                <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="dishtv_enquiries">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.dishtv_enquiries">
+              <MappingFragment StoreEntitySet="dishtv_enquiries">
+                <ScalarProperty Name="DishTVEnquiryId" ColumnName="DishTVEnquiryId" />
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="DishOperator" ColumnName="DishOperator" />
+                <ScalarProperty Name="TypeOfEnquiry" ColumnName="TypeOfEnquiry" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Enquiries">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Enquiry">
+              <MappingFragment StoreEntitySet="Enquiry">
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="internet_enquiries">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.internet_enquiries">
+              <MappingFragment StoreEntitySet="internet_enquiries">
+                <ScalarProperty Name="InternetEnquiryId" ColumnName="InternetEnquiryId" />
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Invoices">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Invoice">
+              <MappingFragment StoreEntitySet="Invoice">
+                <ScalarProperty Name="InvoiceId" ColumnName="InvoiceId" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+                <ScalarProperty Name="DateIssued" ColumnName="DateIssued" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Leads">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Lead">
+              <MappingFragment StoreEntitySet="Lead">
+                <ScalarProperty Name="LeadId" ColumnName="LeadId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+                <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+                <ScalarProperty Name="OTP" ColumnName="OTP" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="AttemptCount" ColumnName="AttemptCount" />
+                <ScalarProperty Name="IsSatisfied" ColumnName="IsSatisfied" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="ServiceType" ColumnName="ServiceType" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="LeadClaims">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.LeadClaim">
+              <MappingFragment StoreEntitySet="LeadClaim">
+                <ScalarProperty Name="LeadClaimId" ColumnName="LeadClaimId" />
+                <ScalarProperty Name="LeadId" ColumnName="LeadId" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="IsLocked" ColumnName="IsLocked" />
+                <ScalarProperty Name="ClaimedAt" ColumnName="ClaimedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Locations">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Location">
+              <MappingFragment StoreEntitySet="Locations">
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="LocationId" ColumnName="LocationId" />
+                <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="State" ColumnName="State" />
+                <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Members">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Member">
+              <MappingFragment StoreEntitySet="Members">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="MemberId" ColumnName="MemberId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="JoinDate" ColumnName="JoinDate" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Operators">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Operator">
+              <MappingFragment StoreEntitySet="Operator">
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="PasswordHash" ColumnName="PasswordHash" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="Location" ColumnName="Location" />
+                <ScalarProperty Name="JoinDate" ColumnName="JoinDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OperatorAreas">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.OperatorArea">
+              <MappingFragment StoreEntitySet="OperatorArea">
+                <ScalarProperty Name="OperatorAreaId" ColumnName="OperatorAreaId" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="AreaName" ColumnName="AreaName" />
+                <ScalarProperty Name="PinCode" ColumnName="PinCode" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="State" ColumnName="State" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OperatorMembers">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.OperatorMember">
+              <MappingFragment StoreEntitySet="OperatorMember">
+                <ScalarProperty Name="OperatorMemberId" ColumnName="OperatorMemberId" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Contact" ColumnName="Contact" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ott_enquiries">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.ott_enquiries">
+              <MappingFragment StoreEntitySet="ott_enquiries">
+                <ScalarProperty Name="OttEnquiryId" ColumnName="OttEnquiryId" />
+                <ScalarProperty Name="EnquiryId" ColumnName="EnquiryId" />
+                <ScalarProperty Name="OttPlatform" ColumnName="OttPlatform" />
+                <ScalarProperty Name="TypeOfEnquiry" ColumnName="TypeOfEnquiry" />
+                <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+                <ScalarProperty Name="Mobile" ColumnName="Mobile" />
+                <ScalarProperty Name="CreatedAt" ColumnName="CreatedAt" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Services">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Service">
+              <MappingFragment StoreEntitySet="Services">
+                <ScalarProperty Name="Rating" ColumnName="Rating" />
+                <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Features" ColumnName="Features" />
+                <ScalarProperty Name="OTTPlatforms" ColumnName="OTTPlatforms" />
+                <ScalarProperty Name="Channels" ColumnName="Channels" />
+                <ScalarProperty Name="DataLimit" ColumnName="DataLimit" />
+                <ScalarProperty Name="Validity" ColumnName="Validity" />
+                <ScalarProperty Name="Speed" ColumnName="Speed" />
+                <ScalarProperty Name="Area" ColumnName="Area" />
+                <ScalarProperty Name="Details" ColumnName="Details" />
+                <ScalarProperty Name="ServiceType" ColumnName="ServiceType" />
+                <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+                <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.sysdiagram">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <FunctionImportMapping FunctionImportName="sp_alterdiagram" FunctionName="BroadBandBazaarDBModel.Store.sp_alterdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_creatediagram" FunctionName="BroadBandBazaarDBModel.Store.sp_creatediagram" />
+          <FunctionImportMapping FunctionImportName="sp_dropdiagram" FunctionName="BroadBandBazaarDBModel.Store.sp_dropdiagram" />
+          <FunctionImportMapping FunctionImportName="sp_helpdiagramdefinition" FunctionName="BroadBandBazaarDBModel.Store.sp_helpdiagramdefinition">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BroadBandBazaarDBModel.sp_helpdiagramdefinition_Result">
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_helpdiagrams" FunctionName="BroadBandBazaarDBModel.Store.sp_helpdiagrams">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="BroadBandBazaarDBModel.sp_helpdiagrams_Result">
+                <ScalarProperty Name="Database" ColumnName="Database" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Owner" ColumnName="Owner" />
+                <ScalarProperty Name="OwnerID" ColumnName="OwnerID" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="sp_renamediagram" FunctionName="BroadBandBazaarDBModel.Store.sp_renamediagram" />
+          <FunctionImportMapping FunctionImportName="sp_upgraddiagrams" FunctionName="BroadBandBazaarDBModel.Store.sp_upgraddiagrams" />
+          <EntitySetMapping Name="Reports">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Report">
+              <MappingFragment StoreEntitySet="Reports">
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="ReportType" ColumnName="ReportType" />
+                <ScalarProperty Name="GeneratedBy" ColumnName="GeneratedBy" />
+                <ScalarProperty Name="GeneratedOn" ColumnName="GeneratedOn" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Details">
+            <EntityTypeMapping TypeName="BroadBandBazaarDBModel.Detail">
+              <MappingFragment StoreEntitySet="Details">
+                <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+                <ScalarProperty Name="Website" ColumnName="Website" />
+                <ScalarProperty Name="ContactPhone" ColumnName="ContactPhone" />
+                <ScalarProperty Name="ContactEmail" ColumnName="ContactEmail" />
+                <ScalarProperty Name="GSTNumber" ColumnName="GSTNumber" />
+                <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="NoOfMembers" ColumnName="NoOfMembers" />
+                <ScalarProperty Name="Address" ColumnName="Address" />
+                <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+                <ScalarProperty Name="DetailId" ColumnName="DetailId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="true" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

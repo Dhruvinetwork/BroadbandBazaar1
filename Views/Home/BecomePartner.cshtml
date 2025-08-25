@@ -1,0 +1,59 @@
+@model BroadbandBazaar.Models.OperatorRegistrationViewModel
+@{
+    ViewBag.Title = "Become a Partner";
+}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-7">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h4 class="mb-4 text-center">Operator Registration</h4>
+                    @using (Html.BeginForm("BecomePartner", "Home", FormMethod.Post, new { @class = "needs-validation", novalidate = "novalidate" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Name)
+                            @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Name)
+                        </div>
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Username)
+                            @Html.TextBoxFor(m => m.Username, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Username)
+                        </div>
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.PasswordHash)
+                            @Html.PasswordFor(m => m.PasswordHash, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.PasswordHash)
+                        </div>
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Mobile)
+                            @Html.TextBoxFor(m => m.Mobile, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Mobile)
+                        </div>
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.PinCode)
+                            @Html.TextBoxFor(m => m.PinCode, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.PinCode)
+                        </div>
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Location)
+                            @Html.TextBoxFor(m => m.Location, new { @class = "form-control" })
+                            @Html.ValidationMessageFor(m => m.Location)
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Register</button>
+                    }
+                    @if (ViewData.ModelState.Count > 0)
+                    {
+                        <div class="alert alert-danger mt-3">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <div>@error.ErrorMessage</div>
+                            }
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

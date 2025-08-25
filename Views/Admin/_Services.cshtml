@@ -1,0 +1,53 @@
+@model IEnumerable<BroadbandBazaar.Models.ServiceViewModel>
+@{
+    ViewBag.Title = "Admin Dashboard";
+   
+}
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>OperatorId</th>
+            <th>ServiceId</th>
+            <th>ServiceType</th>
+            <th>ServiceName</th>
+            <th>PlanName</th>
+            <th>Description</th>
+            <th>Details</th>
+            <th>Price</th>
+            <th>Status</th>
+            <th>Area</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var service in Model)
+            {
+                <tr>
+                    <td>@service.OperatorId</td>
+                    <td>@service.ServiceId</td>
+                    <td>@service.ServiceType</td>
+                    <td>@service.ServiceName</td>
+                    <td>@service.PlanName</td>
+                    <td>@service.Description</td>
+                    <td>@service.Details</td>
+                    <td>@service.Price</td>
+                    <td>@service.Status</td>
+                    <td>@service.Area</td>>
+                    <td>
+                        <a href="@Url.Action("AddPlan", new { id = service.ServiceId })" class="btn btn-sm btn-info">Details</a>
+                        <a href="@Url.Action("EditPlan", new { id = service.ServiceId })" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="@Url.Action("DeletePlan", new { id = service.ServiceId })" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No operators found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,0 +1,103 @@
+﻿@model BroadbandBazaar.Models.AdminServiceFilterViewModel
+@{
+    ViewBag.Title = "Services";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";  // ✅ Admin panel layout
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4 text-primary">Service Management</h2>
+
+    <!-- Filter Form -->
+    <form method="get" class="row g-3 mb-4 bg-light p-3 rounded shadow-sm">
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Service Type</label>
+            <input type="text" class="form-control" name="serviceType" value="@Model.ServiceType" placeholder="e.g. Internet, OTT, DTH" />
+        </div>
+        <div class="col-md-4">
+            <label class="form-label fw-bold">Plan Name</label>
+            <input type="text" class="form-control" name="planName" value="@Model.PlanName" placeholder="Plan name" />
+        </div>
+        <div class="col-md-4 d-flex align-items-end">
+            <button type="submit" class="btn btn-primary w-100">Apply Filter</button>
+        </div>
+    </form>
+
+    <!-- Services Table -->
+    <div class="table-responsive shadow-sm">
+        <table class="table table-hover align-middle">
+            <thead class="table-primary">
+                <tr>
+                    <th>Service ID</th>
+                    <th>Service Name</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Status</th>
+                    <th>Operator</th>
+                    <th>Type</th>
+                    <th>Plan Name</th>
+                    <th>Area</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model.Services != null && Model.Services.Any())
+                {
+                    foreach (var service in Model.Services)
+                    {
+                        <tr>
+                            <td>@service.ServiceId</td>
+                            <td class="fw-bold text-dark">@service.ServiceName</td>
+                            <td>@service.Description</td>
+                            <td>₹@string.Format("{0:N0}", service.Price)</td>
+                            <td>
+                                @if (service.Status == "Active")
+                                {
+                                    <span class="badge bg-success">Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Inactive</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="badge bg-info text-dark">Operator #@service.OperatorId</span>
+                            </td>
+                            <td>@service.ServiceType</td>
+                            <td>@service.ServiceName</td>
+                            <td>@service.Area</td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="9" class="text-center text-muted">No services found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-between align-items-center mt-3">
+        <span class="text-muted">
+            Page @(Model.Page) of @(Math.Ceiling((double)Model.TotalCount / Model.PageSize))
+        </span>
+
+        <div>
+            @if (Model.Page > 1)
+            {
+                <a class="btn btn-outline-primary btn-sm"
+                   href="@Url.Action("Services", new { serviceType = Model.ServiceType, planName = Model.PlanName, page = Model.Page - 1 })">
+                    « Previous
+                </a>
+            }
+            @if (Model.Page * Model.PageSize < Model.TotalCount)
+            {
+                <a class="btn btn-outline-primary btn-sm ms-2"
+                   href="@Url.Action("Services", new { serviceType = Model.ServiceType, planName = Model.PlanName, page = Model.Page + 1 })">
+                    Next »
+                </a>
+            }
+        </div>
+    </div>
+</div>

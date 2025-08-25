@@ -1,0 +1,55 @@
+﻿@model IEnumerable<BroadbandBazaar.Models.OperatorViewModel>
+@{
+    ViewBag.Title = "Operators";
+    //Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+ <div class="d-flex">
+        @Html.Partial("_Sidebar")   <!-- sidebar -->
+        <div class="flex-grow-1 p-4">
+            <h2 class="mb-4">Operators List</h2>
+            
+            <!-- ✅ Instead of RenderBody, directly render partial -->
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>OperatorId</th>
+                    <th>Name</th>
+                    <th>Mobile</th>
+                    <th>Location</th>
+                    <th>JoinDate</th>
+                    <th>IsActive</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var op in Model)
+                    {
+                        <tr>
+                            <td>@op.OperatorId</td>
+                            <td>@op.Name</td>
+                            <td>@op.Mobile</td>
+                            <td>@op.Location</td>
+                            <td>@op.JoinDate</td>
+                            <td>@op.IsActive</td>
+                            <td>
+                                <a href="@Url.Action("MemberDetails", new { id = op.OperatorId })" class="btn btn-sm btn-info">Details</a>
+                                <a href="@Url.Action("EditMember", new { id = op.OperatorId })" class="btn btn-sm btn-warning">Edit</a>
+                                <a href="@Url.Action("DeleteMember", new { id = op.OperatorId })" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="6" class="text-center">No operators found.</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        </div>
+ </div>
+

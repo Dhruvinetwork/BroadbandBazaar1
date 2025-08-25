@@ -1,0 +1,45 @@
+@model IEnumerable<BroadbandBazaar.Models.MemberViewModel>
+@{
+    ViewBag.Title = "Admin Dashboard";
+}
+<h2>Members</h2>
+<a href="@Url.Action("AddMember")" class="btn btn-primary mb-2">Add Member</a>
+<table class="table">
+    <thead>
+        <tr>
+            <th>MemberId</th>
+            <th>OperatorId</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Area</th>
+            <th>PinCode</th>
+            <th>Status</th>
+            <th>Mobile</th>
+            <th>JoinDate</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var member in Model)
+        {
+            <tr>
+                <td>@member.MemberId</td>
+                <td>@member.OperatorId</td>
+                <td>@member.Name</td>
+                <td>@member.Email</td>
+                <td>@member.Mobile</td>
+                <td>@member.Area</td>
+                <td>@member.PinCode</td>
+                <td>@member.Status</td>
+                <td>@member.JoinDate</td>
+
+                <td>
+                    <a href="@Url.Action("MemberDetails", new { id = member.MemberId })" class="btn btn-sm btn-info">Details</a>
+                    <a href="@Url.Action("EditMember", new { id = member.MemberId })" class="btn btn-sm btn-warning">Edit</a>
+                    <a href="@Url.Action("DeleteMember", new { id = member.MemberId })" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

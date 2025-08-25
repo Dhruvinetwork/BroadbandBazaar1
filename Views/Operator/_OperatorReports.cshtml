@@ -1,0 +1,126 @@
+﻿@model BroadbandBazaar.Models.OperatorReportsViewModel
+@{
+    ViewBag.Title = "My Reports";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4">My Reports</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- Filter Form - Allows filtering reports by a date range -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col-md-3">
+            <input type="date" name="startDate" class="form-control" placeholder="Start Date" />
+        </div>
+        <div class="col-md-3">
+            <input type="date" name="endDate" class="form-control" placeholder="End Date" />
+        </div>
+        <div class="col-md-2">
+            <button type="submit" class="btn btn-primary w-100">Filter</button>
+        </div>
+    </form>
+
+    <!-- Summary Report Cards -->
+    <h5 class="mt-4 mb-3">Reports Summary</h5>
+    <div class="row mb-4">
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Total Leads</h6>
+                    <p class="display-5 text-primary">@Model.TotalLeads</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Claimed Leads</h6>
+                    <p class="display-5 text-success">@Model.ClaimedLeads</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card text-center shadow-sm">
+                <div class="card-body">
+                    <h6 class="card-title text-muted">Conversions</h6>
+                    <p class="display-5 text-info">@Model.Conversions</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Invoice List Table -->
+    <h5 class="mt-4 mb-3">Invoice List</h5>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Invoice #</th>
+                <th>Date</th>
+                <th>Amount</th>
+                <th>Download</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.Invoices != null && Model.Invoices.Any())
+            {
+                foreach (var invoice in Model.Invoices)
+                {
+                    <tr>
+                        <td>@invoice.InvoiceNumber</td>
+                        <td>@invoice.Date.ToString("yyyy-MM-dd")</td>
+                        <td>₹@invoice.Amount</td>
+                        <td>
+                            <a href="@Url.Action("DownloadInvoice", new { invoiceNumber = invoice.InvoiceNumber })" class="btn btn-sm btn-outline-primary">Download</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="4" class="text-center text-muted">No invoices found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- Lead History Table -->
+    <h5 class="mt-4 mb-3">Lead History</h5>
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Lead ID</th>
+                <th>Status</th>
+                <th>Updated On</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model?.LeadHistory != null && Model.LeadHistory.Any())
+            {
+                foreach (var lead in Model.LeadHistory)
+                {
+                    <tr>
+                        <td>@lead.LeadId</td>
+                        <td>@lead.Status</td>
+                        <td>@lead.UpdatedOn.ToString("yyyy-MM-dd HH:mm")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="3" class="text-center text-muted">No lead history found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

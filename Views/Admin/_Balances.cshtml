@@ -1,0 +1,42 @@
+@model IEnumerable<BroadbandBazaar.Models.BalanceViewModel>
+@{
+    ViewBag.Title = "Admin Dashboard";
+  
+}
+
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>OperatorId</th>
+            <th>BalanceId</th>
+            <th>Balance</th>
+            <th>LastUpdate</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var balance in Model)
+            {
+                <tr>
+                    <td>@balance.OperatorId</td>
+                    <td>@balance.BalanceId</td>
+                    <td>@balance.Balance</td>
+                    <td>@balance.LastUpdate</td>
+                    <td>
+                        <a href="@Url.Action("BalanceAdd", new { id = balance.Balance })" class="btn btn-sm btn-info">Add</a>
+                        <a href="@Url.Action("EditBalance", new { id = balance.Balance })" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="@Url.Action("DeleteBalance", new { id = balance.Balance })" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No operators found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

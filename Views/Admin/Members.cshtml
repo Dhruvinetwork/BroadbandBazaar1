@@ -1,0 +1,98 @@
+﻿@model BroadbandBazaar.Models.AdminMemberFilterViewModel
+
+@{
+    ViewBag.Title = "Members";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";  // ✅ Same admin layout
+}
+
+<!-- Main Content -->
+<div class="flex-grow-1 p-4">
+    <h2 class="mb-4">Members</h2>
+
+    <!-- ✅ Filter Form -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col">
+            <input type="text" name="name" value="@Model.Name" class="form-control" placeholder="Member Name" />
+        </div>
+
+        <div class="col">
+            <select name="isActive" class="form-control">
+                <option value="">-- Status --</option>
+                <option value="true" @(Model.IsActive == true ? "selected" : "")>Active</option>
+                <option value="false" @(Model.IsActive == false ? "selected" : "")>Inactive</option>
+            </select>
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </form>
+
+    <!-- ✅ Members Table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>MemberId</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Mobile</th>
+                <th>Status</th>
+                <th>OperatorId</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Members != null && Model.Members.Any())
+            {
+                foreach (var member in Model.Members)
+                {
+                    <tr>
+                        <td>@member.MemberId</td>
+                        <td>@member.Name</td>
+                        <td>@member.Email</td>
+                        <td>@member.Mobile</td>
+                        <td>@(member.IsActive ? "Active" : "Inactive")</td>
+                        <td>@member.OperatorId</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateMember", "Admin", FormMethod.Post))
+                            {
+                                @Html.Hidden("memberId", member.MemberId)
+                                <input type="text" name="name" value="@member.Name" class="form-control d-inline w-50" />
+                                <select name="isActive" class="form-control d-inline w-25">
+                                    <option value="true" @(member.IsActive ? "selected" : "")>Active</option>
+                                    <option value="false" @(!member.IsActive ? "selected" : "")>Inactive</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-success">Update</button>
+                            }
+                            @using (Html.BeginForm("DeleteMember", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Delete this member?');" }))
+                            {
+                                @Html.Hidden("memberId", member.MemberId)
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No members found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- ✅ Pagination -->
+    <nav>
+        <ul class="pagination">
+            @{
+                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Members", new { page = i, name = Model.Name, isActive = Model.IsActive })">@i</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+</div>

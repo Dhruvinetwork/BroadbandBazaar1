@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="c6680f14b9a649bcb752465ec29fdc69" Name="Diagram1" ZoomLevel="69">
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Admin" Width="1.5" PointX="0.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Balances" Width="1.5" PointX="3" PointY="4.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.dishtv_enquiries" Width="1.5" PointX="6" PointY="4.875" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Enquiry" Width="1.5" PointX="3.75" PointY="10.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.internet_enquiries" Width="1.5" PointX="6" PointY="15.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Invoice" Width="1.5" PointX="3" PointY="7.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Lead" Width="1.5" PointX="6" PointY="9.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.LeadClaim" Width="1.5" PointX="8.25" PointY="10.125" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Location" Width="1.5" PointX="2.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Member" Width="1.5" PointX="3" PointY="15.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Operator" Width="1.5" PointX="0.75" PointY="9.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.OperatorArea" Width="1.5" PointX="3" PointY="18.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.OperatorMember" Width="1.5" PointX="3" PointY="21.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.ott_enquiries" Width="1.5" PointX="6" PointY="18.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Service" Width="1.5" PointX="4.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.sysdiagram" Width="1.5" PointX="6.75" PointY="0.75" IsExpanded="true" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__Balances__Operat__6FE99F9F" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__dishtv_en__Enqui__619B8048" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__internet___Enqui__66603565" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__Lead__EnquiryId__46E78A0C" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__ott_enqui__Enqui__5CD6CB2B" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__Invoice__Operato__4F7CD00D" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__Lead__OperatorId__45F365D3" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__LeadClaim__LeadI__4BAC3F29" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__LeadClaim__Opera__4CA06362" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__Members__Operato__02FC7413" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__OperatorA__Opera__3E52440B" ManuallyRouted="false" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__OperatorM__Opera__3B75D760" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Report" Width="1.5" PointX="3" PointY="25.375" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK_Reports_Operators" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK__Locations__Opera__4E53A1AA" />
+        <EntityTypeShape EntityType="BroadBandBazaarDBModel.Detail" Width="1.5" PointX="3" PointY="29.375" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK_Operator" />
+        <AssociationConnector Association="BroadBandBazaarDBModel.FK_Services_Operators" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

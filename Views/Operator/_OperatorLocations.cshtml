@@ -1,0 +1,29 @@
+
+@model IEnumerable<BroadbandBazaar.Models.LocationViewModel>
+@{
+    ViewBag.Title = "My Location";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+<h5>Area Mapping</h5>
+<form class="row g-2 mb-3">
+    <div class="col-md-3">
+        <input type="text" class="form-control" placeholder="Area Name">
+    </div>
+    <div class="col-md-3">
+        <input type="text" class="form-control" placeholder="PinCode">
+    </div>
+    <div class="col-md-3">
+        <input type="text" class="form-control" placeholder="City">
+    </div>
+    <div class="col-md-3">
+        <input type="text" class="form-control" placeholder="State">
+    </div>
+    <div class="col-md-3">
+        <button type="button" class="btn btn-primary w-100">Add/Update</button>
+    </div>
+</form>
+<div class="border rounded p-3 text-center bg-light">
+    <em>Map Geofencing integration here</em>
+</div>
+
+

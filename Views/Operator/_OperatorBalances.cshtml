@@ -1,0 +1,33 @@
+﻿@model BroadbandBazaar.Models.BalanceViewModel
+@{
+    ViewBag.Title = "My Balance";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+<h5>Wallet Top-up</h5>
+
+<form class="row g-2 mb-3" asp-action="AddBalance" asp-controller="Operator" method="post">
+    <div class="col-md-4">
+        <input type="number" name="Amount" class="form-control" placeholder="Amount" min="1" required />
+    </div>
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-success w-100">Add Balance</button>
+    </div>
+</form>
+
+@if (TempData["PaymentSuccess"] != null)
+{
+    <div class="alert alert-success">@TempData["PaymentSuccess"]</div>
+}
+@if (TempData["PaymentError"] != null)
+{
+    <div class="alert alert-danger">@TempData["PaymentError"]</div>
+}
+
+<h6 class="mt-4">Current Wallet Balance</h6>
+<p><strong>₹@Model?.Amount</strong></p>
+<p class="text-muted"><small>Last Updated: @Model?.LastUpdated</small></p>
+
+<h6 class="mt-4">Download Invoice</h6>
+<a asp-action="DownloadLastInvoice" asp-controller="Operator" class="btn btn-outline-primary btn-sm">
+    Download Last Invoice
+</a>

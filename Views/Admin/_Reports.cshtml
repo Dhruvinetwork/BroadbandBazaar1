@@ -1,0 +1,46 @@
+@model IEnumerable<BroadbandBazaar.Models.ReportViewModel>
+@{
+    ViewBag.Title = "Admin Dashboard";
+    
+}
+<table class="table table-bordered mt-3">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>OperatorId</th>
+            <th>Title</th>
+            <th>GeneratedOn</th>
+            <th>GeneratedBy</th>
+            <th>ReportType</th>
+            <th>Data</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var report in Model)
+            {
+                <tr>
+                    <td>@report.Id</td>
+                    <td>@report.OperatorId</td>
+                    <td>@report.Title</td>
+                    <td>@report.GeneratedOn</td>
+                    <td>@report.GeneratedBy</td>
+                    <td>@report.ReportType</td>>
+                    <td>@report.Data</td>>
+                    <td>
+                        <a href="@Url.Action("AddReport", new { id = report.Id })" class="btn btn-sm btn-info">Add</a>
+                        <a href="@Url.Action("EditReport", new { id = report.Id })" class="btn btn-sm btn-warning">Edit</a>
+                        <a href="@Url.Action("DeleteReport", new { id = report.Id })" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center">No operators found.</td>
+            </tr>
+        }
+    </tbody>
+</table>

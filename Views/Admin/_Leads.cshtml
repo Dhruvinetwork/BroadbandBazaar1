@@ -1,0 +1,39 @@
+@model IEnumerable<BroadbandBazaar.Models.LeadViewModel>
+@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>LeadId</th>
+                <th>Status</th>
+                <th>OperatorId</th>
+                <!-- Add other columns -->
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>PinCode</th>
+                <th>ServiceType</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var lead in Model)
+            {
+                <tr>
+                    <td>@lead.LeadId</td>
+                    <td>@lead.Status</td>
+                    <td>@lead.OperatorId</td>
+                    <!-- Add other columns -->
+                    <td>@lead.Name</td>
+                    <td>@lead.Mobile</td>
+                    <td>@lead.PinCode</td>
+                    <td>@lead.ServiceType</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+    </div>

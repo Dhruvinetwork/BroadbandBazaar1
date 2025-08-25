@@ -1,0 +1,115 @@
+﻿@model BroadbandBazaar.Models.AdminDashboardViewModel
+
+@{
+    ViewBag.Title = "Admin Dashboard";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<div class="container-fluid">
+    <h2 class="mb-4">Admin Dashboard</h2>
+
+    <!-- Summary Cards -->
+    <div class="row g-4">
+
+        <!-- Leads -->
+        <div class="col-md-6">
+            <div class="card shadow-sm text-center">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-person-lines-fill"></i> Leads</h5>
+                    <p class="display-6 fw-bold text-primary">@Model.Leads.Count()</p>
+                    <a href="@Url.Action("Leads", "Admin")" class="btn btn-light btn-sm">View Leads</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Operators -->
+        <div class="col-md-4">
+            <div class="card shadow-sm text-bg-success">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-people"></i> Operators</h5>
+                    <p class="display-6 fw-bold">@Model.Operators.Count()</p>
+                    <a href="@Url.Action("Operators", "Admin")" class="btn btn-light btn-sm">View Operators</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Members -->
+        <div class="col-md-4">
+            <div class="card shadow-sm text-bg-warning">
+                <div class="card-body">
+                    <h5 class="card-title"><i class="bi bi-person-badge"></i> Members</h5>
+                    <p class="display-6 fw-bold">@Model.Members.Count()</p>
+                    <a href="@Url.Action("Members", "Admin")" class="btn btn-light btn-sm">View Members</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="row g-4 mt-4">
+        <!-- Pie Chart: Leads by Status -->
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white">Leads by Status</div>
+                <div class="card-body">
+                    <canvas id="leadsChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bar Chart: Operator Status -->
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">Operators Active vs Inactive</div>
+                <div class="card-body">
+                    <canvas id="operatorsChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Leads by Status (Pie)
+    var leadsData = {
+        labels: ["Claimed", "Unclaimed", "Other"],
+        datasets: [{
+            data: [
+                @Model.Leads.Count(l => l.Status == "Claimed"),
+                @Model.Leads.Count(l => l.Status == "Unclaimed"),
+                @Model.Leads.Count(l => l.Status != "Claimed" && l.Status != "Unclaimed")
+            ],
+            backgroundColor: ["#0d6efd", "#ffc107", "#6c757d"]
+        }]
+    };
+
+    new Chart(document.getElementById("leadsChart"), {
+        type: "pie",
+        data: leadsData
+    });
+
+    // Operators Active vs Inactive (Bar)
+    var operatorsData = {
+        labels: ["Active", "Inactive"],
+        datasets: [{
+            label: "Operators",
+            data: [
+                @Model.Operators.Count(o => o.IsActive),
+                @Model.Operators.Count(o => !o.IsActive)
+            ],
+            backgroundColor: ["#198754", "#dc3545"]
+        }]
+    };
+
+    new Chart(document.getElementById("operatorsChart"), {
+        type: "bar",
+        data: operatorsData,
+        options: {
+            scales: {
+                y: { beginAtZero: true }
+            }
+        }
+    });
+</script>

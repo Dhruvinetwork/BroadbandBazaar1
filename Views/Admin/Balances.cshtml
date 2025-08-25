@@ -1,0 +1,82 @@
+﻿@model BroadbandBazaar.Models.AdminBalanceFilterViewModel
+
+@{
+    ViewBag.Title = "Balances";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";  // ✅ Admin panel layout
+}
+
+<!-- Main Content -->
+<div class="flex-grow-1 p-4">
+    <h2 class="mb-4">Balances</h2>
+
+    <!-- ✅ Filter Form -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col">
+            <input type="number" name="operatorId" value="@Model.OperatorId" class="form-control" placeholder="Operator ID" />
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </form>
+
+    <!-- ✅ Balances Table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Operator ID</th>
+                <th>Balance ID</th>
+                <th>Balance</th>
+                <th>Last Update</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Balances != null && Model.Balances.Any())
+            {
+                foreach (var balance in Model.Balances)
+                {
+                    <tr>
+                        <td>@balance.OperatorId</td>
+                        <td>@balance.BalanceId</td>
+                        <td>₹@balance.Balance</td>
+                        <td>@(balance.LastUpdate?.ToString("dd MMM yyyy HH:mm") ?? "N/A")</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateBalance", "Admin", FormMethod.Post))
+                            {
+                                @Html.Hidden("balanceId", balance.BalanceId)
+                                <input type="number" step="0.01" name="balance" value="@balance.Balance" class="form-control d-inline w-50" />
+                                <button type="submit" class="btn btn-sm btn-success">Update</button>
+                            }
+                            @using (Html.BeginForm("DeleteBalance", "Admin", FormMethod.Post, new { onsubmit = "return confirm('Delete this balance record?');" }))
+                            {
+                                @Html.Hidden("balanceId", balance.BalanceId)
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-center">No balances found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- ✅ Pagination -->
+    <nav>
+        <ul class="pagination">
+            @{
+                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Balances", new { page = i, operatorId = Model.OperatorId })">@i</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+</div>

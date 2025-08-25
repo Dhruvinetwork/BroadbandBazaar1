@@ -1,0 +1,84 @@
+﻿@model BroadbandBazaar.Models.OperatorLeadFilterViewModel
+
+@{
+    ViewBag.Title = "My Claimed Leads";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<div class="container-fluid py-4">
+    <h2 class="mb-4">My Claimed Leads</h2>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">@TempData["Success"]</div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <!-- ✅ Leads Table -->
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>PinCode</th>
+                <th>ServiceType</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Leads != null && Model.Leads.Any())
+            {
+                foreach (var lead in Model.Leads)
+                {
+                    <tr>
+                        <td>@lead.Name</td>
+                        <td>@lead.Mobile</td>
+                        <td>@lead.PinCode</td>
+                        <td>@lead.ServiceType</td>
+                        <td>@lead.Status</td>
+                        <td>
+                            @using (Html.BeginForm("UpdateLeadStatus", "Operator", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.Hidden("leadId", lead.LeadId)
+                                <select name="status" class="form-select form-select-sm d-inline w-auto">
+                                    <option value="Booked" @(lead.Status == "Booked" ? "selected" : "")>Booked</option>
+                                    <option value="Rejected" @(lead.Status == "Rejected" ? "selected" : "")>Rejected</option>
+                                    <option value="Not Feasible" @(lead.Status == "Not Feasible" ? "selected" : "")>Not Feasible</option>
+                                    <option value="Contacted" @(lead.Status == "Contacted" ? "selected" : "")>Contacted</option>
+                                    <option value="Resolved" @(lead.Status == "Resolved" ? "selected" : "")>Resolved</option>
+                                </select>
+                                <button type="submit" class="btn btn-sm btn-success ms-1">Update</button>
+                            }
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="6" class="text-center">No leads found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- ✅ Pagination -->
+    <nav>
+        <ul class="pagination">
+            @{
+                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link" href="@Url.Action("Leads", new { page = i, serviceType = Model.ServiceType, pinCode = Model.PinCode, status = Model.Status })">@i</a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+</div>

@@ -1,0 +1,87 @@
+﻿@{
+    ViewBag.Title = "Contact Us";
+}
+
+<div class="container py-5">
+    <div class="row mb-5 text-center">
+        <div class="col">
+            <h1 class="fw-bold">Get in <span class="text-primary">Touch</span></h1>
+            <p class="text-muted lead">
+                Have questions or need assistance? We're here to help! Reach out to us and we'll get back to you within 48 hours.
+            </p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Contact Information -->
+        <div class="col-lg-5">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Contact Information</h5>
+                    <p>
+                        <i class="bi bi-envelope-fill text-primary"></i>
+                        Email: <a href="mailto:support@broadbandbazaar.com">support@broadbandbazaar.com</a>
+                    </p>
+                    <p>
+                        <i class="bi bi-telephone-fill text-success"></i>
+                        Phone: +91-9876543210
+                    </p>
+                    <p>
+                        <i class="bi bi-info-circle-fill text-warning"></i>
+                        We strive to respond within 48 hours.:contentReference[oaicite:1]{index=1}
+                    </p>
+                    <hr />
+                    <h6 class="fw-bold">Business Hours</h6>
+                    <p class="mb-0">Monday – Saturday: 9 AM – 7 PM IST</p>
+                    <p>Sunday: Closed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <div class="col-lg-7">
+            <div class="card shadow-sm h-100">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Send Us a Message</h5>
+                    @using (Html.BeginForm("SubmitContact", "Home", FormMethod.Post))
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label for="Name" class="form-label">Your Name</label>
+                            <input type="text" name="Name" class="form-control" placeholder="Enter your name" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="Email" class="form-label">Your Email</label>
+                            <input type="email" name="Email" class="form-control" placeholder="Enter your email" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="Subject" class="form-label">Subject</label>
+                            <input type="text" name="Subject" class="form-control" placeholder="Subject" required />
+                        </div>
+                        <div class="mb-3">
+                            <label for="Message" class="form-label">Message</label>
+                            <textarea name="Message" class="form-control" rows="5" placeholder="Type your message here..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary px-4">Send Message</button>
+                    }
+                    @if (TempData["ContactMessage"] != null)
+                    {
+                        <div class="alert alert-info mt-3">@TempData["ContactMessage"]</div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Embedded Map -->
+    <div class="row mt-5">
+        <div class="col">
+            <div class="card shadow-sm border-0">
+                <div class="card-body p-0">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.80246988039!2d77.2090!3d28.6139!"
+                            width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

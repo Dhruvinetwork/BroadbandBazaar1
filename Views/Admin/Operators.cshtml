@@ -1,0 +1,99 @@
+﻿@model BroadbandBazaar.Models.AdminOperatorFilterViewModel
+
+@{
+    ViewBag.Title = "Operators";
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml"; // enable sidebar layout if needed
+}
+
+<div class="flex-grow-1 p-4">
+    <h2 class="mb-4">Operators List</h2>
+
+    <!-- 🔍 Filter Form -->
+    <form method="get" class="row g-2 mb-3">
+        <div class="col">
+            <input type="text" name="name" value="@Model.Name" class="form-control" placeholder="Name" />
+        </div>
+        <div class="col">
+            <input type="text" name="mobile" value="@Model.Mobile" class="form-control" placeholder="Mobile" />
+        </div>
+        <div class="col">
+            <select name="isActive" class="form-control">
+                <option value="">-- Status --</option>
+                <option value="true" @(Model.IsActive == true ? "selected" : "")>Active</option>
+                <option value="false" @(Model.IsActive == false ? "selected" : "")>Inactive</option>
+            </select>
+        </div>
+        <div class="col">
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </div>
+    </form>
+
+    <!-- 📋 Operators Table -->
+    <table class="table table-bordered mt-3">
+        <thead>
+            <tr>
+                <th>OperatorId</th>
+                <th>Name</th>
+                <th>Mobile</th>
+                <th>Location</th>
+                <th>JoinDate</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model.Operators != null && Model.Operators.Any())
+            {
+                foreach (var op in Model.Operators)
+                {
+                    <tr>
+                        <td>@op.OperatorId</td>
+                        <td>@op.Name</td>
+                        <td>@op.Mobile</td>
+                        <td>@op.Location</td>
+                        <td>@op.JoinDate?.ToString("yyyy-MM-dd")</td>
+                        <td>
+                            @if (op.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-danger">Inactive</span>
+                            }
+                        </td>
+                        <td>
+                            <a href="@Url.Action("MemberDetails", new { id = op.OperatorId })" class="btn btn-sm btn-info">Details</a>
+                            <a href="@Url.Action("EditMember", new { id = op.OperatorId })" class="btn btn-sm btn-warning">Edit</a>
+                            <a href="@Url.Action("DeleteMember", new { id = op.OperatorId })" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure?');">Delete</a>
+                        </td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="7" class="text-center">No operators found.</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <!-- 📌 Pagination -->
+    <nav>
+        <ul class="pagination">
+            @{
+                int totalPages = (int)Math.Ceiling((double)Model.TotalCount / Model.PageSize);
+                for (int i = 1; i <= totalPages; i++)
+                {
+                    <li class="page-item @(i == Model.Page ? "active" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("Operators", new { page = i, name = Model.Name, mobile = Model.Mobile, isActive = Model.IsActive })">
+                            @i
+                        </a>
+                    </li>
+                }
+            }
+        </ul>
+    </nav>
+</div>

@@ -1,0 +1,27 @@
+@model List<Lead>
+<div class="container py-4">
+    <h4>Available Leads</h4>
+    <table class="table table-bordered">
+        <thead>
+            <tr><th>Name</th><th>Mobile</th><th>PinCode</th><th>ServiceType</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var lead in Model)
+            {
+                <tr>
+                    <td>@lead.Name</td>
+                    <td>@lead.Mobile</td>
+                    <td>@lead.PinCode</td>
+                    <td>@lead.ServiceType</td>
+                    <td>
+                        @using (Html.BeginForm("ClaimLead", "Operator", FormMethod.Post))
+                        {
+                            @Html.Hidden("leadId", lead.LeadId)
+                            <button type="submit" class="btn btn-sm btn-primary">Claim</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
